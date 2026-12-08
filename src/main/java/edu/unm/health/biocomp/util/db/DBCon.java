@@ -2,7 +2,7 @@ package edu.unm.health.biocomp.util.db;
 
 import java.io.*;
 import java.util.*;
-import java.sql.*; //Connection,DriverManager,Driver
+import java.sql.*; //Connection,DriverManager,Driver,SQLException
 
 
 /**	Class to support multiple db drivers: PostgreSQL, MySql, Derby, Microsoft.
@@ -16,7 +16,6 @@ import java.sql.*; //Connection,DriverManager,Driver
 
 	@see org.postgresql.Driver
 	@see com.mysql.jdbc.Driver
-	@see org.apache.derby.jdbc.EmbeddedDriver
 	@see net.sourceforge.jtds.jdbc.Driver
 
 	@author Jeremy Yang
@@ -59,9 +58,9 @@ public class DBCon
     else if (_dbtype.equalsIgnoreCase("derby"))
     {
       //System.err.println("DEBUG: Attempting Derby connection: jdbc:derby:"+dbname);
-      if (!this.isDriverRegistered(org.apache.derby.jdbc.EmbeddedDriver.class))
-        DriverManager.registerDriver(new org.apache.derby.jdbc.EmbeddedDriver());
-      Connection dbcon=DriverManager.getConnection("jdbc:derby:"+dbname);
+      // JDBC automatically loads the driver from the classpath
+      String url = "jdbc:derby:"+dbname+";create=true";
+      Connection dbcon=DriverManager.getConnection(url);
       //if (dbcon!=null) System.err.println("DEBUG: Derby connection ok: jdbc:derby:"+dbname);
       setConnection(dbcon);
     }

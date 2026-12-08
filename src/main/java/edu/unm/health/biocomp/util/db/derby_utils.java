@@ -6,13 +6,9 @@ import java.sql.*; //DriverManager,Driver,SQLException,Connection,Statement,Resu
 import javax.sql.*;
 import javax.naming.*;
 
-import org.apache.derby.jdbc.EmbeddedDriver;
-
 /**	Static utility methods for Derby databases.
 	Only embedded/local databases (no client-server).
 	<br>
-	Uses Derby JDBC driver (org.apache.derby.jdbc.EmbeddedDriver);
-
 	Properties:
  	derby.stream.error.file ["derby.log"] (.file takes precendence over .field)
  	derby.stream.error.field [System.err] 
@@ -25,13 +21,13 @@ public class derby_utils
   /////////////////////////////////////////////////////////////////////////////
   /**	Return Derby connection (embedded-driver), creating new database
 	if create==true.
-	Why so verbose?
   */
   public static Connection DBConnectEmbedded(String dbname,String dbdir,Boolean create)
     throws SQLException
   {
-    DriverManager.registerDriver(new org.apache.derby.jdbc.EmbeddedDriver());
-    Connection dbcon=DriverManager.getConnection("jdbc:derby:"+dbdir+"/"+dbname+(create?";create=true":""));
+    // JDBC automatically loads the driver from the classpath
+    String url = "jdbc:derby:"+dbname+";create=true";
+    Connection dbcon=DriverManager.getConnection(url);
     return dbcon;
   }
   public static Connection DBConnectEmbedded(String dbname,String dbdir)
